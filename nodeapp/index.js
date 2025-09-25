@@ -1,21 +1,38 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
-const quizRoutes = require("./routes/quizRoutes");
+const quizRouter = require("./routes/quizRouter"); // Router for Quiz API
 
 const app = express();
 
 // Middleware
 app.use(express.json());
-app.use(cors({ origin: "*" }));
+app.use(express.urlencoded({ extended: true }));
+
+// CORS configuration
+app.use(cors({
+  origin: "*",
+  methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
+  allowedHeaders: "Content-Type,Authorization",
+}));
+
+// MongoDB Atlas connection
+const mongoURI = "mongodb+srv://kamatchiu_db_user:<db_password>@cluster0.d7j3bxb.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
+
+mongoose.connect(mongoURI, {
+  useNewUrlParser: true,
+  useUnifiedTopology: true
+})
+.then(() => {
+  console.log("MongoDB Atlas connected successfully");
+  app.listen(8080, () => console.log("Server running on PORT 8080"));
+})
+.catch(err => console.error("DB connection error:", err));
 
 // Routes
-app.use("/api/quizzes", quizRoutes);
+app.use("/api/quizzes", quizRouter);
 
-// DB connection + server start
-mongoose.connect("mongodb://127.0.0.1:27017/quizdb")
-  .then(() => {
-    console.log("Database connected");
-    app.listen(8080, () => console.log("API running on port 8080"));
-  })
-  .catch(err => console.error("DB connection error:", err));
+// Root endpoint
+app.get("/", (req, res) => {
+  res.send("Quiz API is running!");
+});
