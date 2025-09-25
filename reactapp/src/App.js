@@ -12,7 +12,7 @@ function App() {
       setQuizzes(data);
     } catch (error) {
       console.error("Error fetching quizzes:", error.message);
-      setQuizzes([]); // fallback to empty list
+      setQuizzes([]);
     }
   };
 

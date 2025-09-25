@@ -10,12 +10,13 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // CORS configuration
-app.use(cors({
+/*app.use(cors({
   origin: "*",
   methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
   allowedHeaders: "Content-Type,Authorization",
-}));
+}));*/
 
+app.use(cors());
 // MongoDB Atlas connection
 const mongoURI = "mongodb+srv://kamatchiu_db_user:Pass@123@cluster0.d7j3bxb.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
 
