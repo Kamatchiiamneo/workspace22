@@ -1,7 +1,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
-const quizRouter = require("./routes/quizRouter"); // Router for Quiz API
+const quizRouter = require("./routes/quizRoutes"); // Router for Quiz API
 
 const app = express();
 
@@ -17,7 +17,7 @@ app.use(cors({
 }));
 
 // MongoDB Atlas connection
-const mongoURI = "mongodb+srv://kamatchiu_db_user:<db_password>@cluster0.d7j3bxb.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
+const mongoURI = "mongodb+srv://kamatchiu_db_user:Pass@123@cluster0.d7j3bxb.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
 
 mongoose.connect(mongoURI, {
   useNewUrlParser: true,
