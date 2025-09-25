@@ -1,34 +1,29 @@
+// index.js
 const express = require("express");
 const mongoose = require("mongoose");
-const userRouter = require("./routers/userRouter");
-const recipeRouter = require("./routers/recipeRouter");
+const cors = require("cors");
+
+const quizRoutes = require("./routes/quizRoutes");
 
 const app = express();
+
+// Middleware
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-const cors = require("cors"); // Import the cors package
-const corsOptions = {
-  origin: "*", // Replace with the URL of your frontend application
-  methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
-  preflightContinue: false,
-  optionsSuccessStatus: 204,
-  allowedHeaders: "Content-Type,Authorization",
-};
+app.use(cors({ origin: "*" }));
 
+// Routes
+app.use("/api/quizzes", quizRoutes);
 
-// Enable CORS with the specified options
-app.use(cors(corsOptions));
+// Database connection + start server
+const PORT = process.env.PORT || 8080;
+const MONGO_URI = "mongodb://127.0.0.1:27017/demoname";
+
 mongoose
-  .connect("mongodb://127.0.0.1:27017/demoname")
+  .connect(MONGO_URI)
   .then(() => {
     console.log("Database connected");
-    app.listen(8080, () => {
-      console.log("API is running in PORT:8080");
+    app.listen(PORT, () => {
+      console.log('API running on http://localhost:${PORT}');
     });
   })
-  .catch((error) => {
-    console.log(error);
-  });
-  app.use("/user", userRouter);
-  app.use("/recipes", recipeRouter);
-  
+  .catch((error) => console.error("DB connection failed:", error));
